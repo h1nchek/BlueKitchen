@@ -73,7 +73,7 @@ jobs:
         if: runner.os != 'Windows'
         run: ./${{ matrix.gui_binary }} --version
       - name: Upload executable
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bluekitchen-${{ matrix.artifact }}
           path: |
@@ -159,7 +159,7 @@ jobs:
           install -m 0755 dist/bluekitchen-gui dist/pkg-root/bluekitchen-gui
           pkgbuild --root dist/pkg-root --identifier org.bluekitchen.cli --version "$version" --install-location /usr/local/bin "dist/installers/BlueKitchen-${version}-macos.pkg"
       - name: Upload installer
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bluekitchen-installer-${{ matrix.artifact }}
           path: dist/installers/*
